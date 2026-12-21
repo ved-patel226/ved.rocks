@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import BioVideo from "../components/BioVideo";
 import MediaLightbox from "../components/MediaLightbox";
 import {
@@ -14,7 +15,7 @@ import {
 type BioLength = "default" | "long";
 
 // Turns [label](https://...) inside a paragraph into a real link.
-const LINK_PATTERN = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+const LINK_PATTERN = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)]+)\)/g;
 
 function renderParagraph(text: string) {
   const parts: ReactNode[] = [];
@@ -23,7 +24,11 @@ function renderParagraph(text: string) {
     const start = match.index ?? 0;
     if (start > last) parts.push(text.slice(last, start));
     parts.push(
-      <a key={start} href={match[2]} target="_blank" rel="noopener noreferrer">
+      <a
+        key={start}
+        href={match[2]}
+        {...(match[2].startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+      >
         {match[1]}
       </a>,
     );
@@ -67,6 +72,84 @@ function BioFigure({ image, onOpen }: { image: BioImage; onOpen: () => void }) {
       </button>
       {image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
+  );
+}
+
+// Pins the Projects section while the page scrolls, and slides the row of
+// cards sideways in step with it. Falls back to a plain scrolling row when the
+// visitor prefers reduced motion.
+function ProjectsScroll({ children }: { children: ReactNode }) {
+  const reduce = useReducedMotion();
+  const [mobile, setMobile] = useState(
+    () => window.matchMedia("(max-width: 639px)").matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const on = () => setMobile(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const outer = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const [distance, setDistance] = useState(0);
+  const [height, setHeight] = useState(0);
+
+  useEffect(() => {
+    const measure = () => {
+      if (!track.current) return;
+      const d = Math.max(0, track.current.scrollWidth - window.innerWidth);
+      setDistance(d);
+      setHeight(d + window.innerHeight);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (track.current) ro.observe(track.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: outer,
+    offset: ["start start", "end end"],
+  });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+
+  const heading = <h2 id="projects-heading">Projects</h2>;
+
+  if (mobile) {
+    return (
+      <>
+        {heading}
+        <div className="project-grid is-stack">{children}</div>
+      </>
+    );
+  }
+
+  if (reduce) {
+    return (
+      <>
+        {heading}
+        <div className="project-grid is-static">{children}</div>
+      </>
+    );
+  }
+
+  return (
+    <div
+      ref={outer}
+      className="projects-scroll"
+      style={{ height: height || undefined }}
+    >
+      <div className="projects-sticky">
+        {heading}
+        <motion.div ref={track} className="project-grid" style={{ x }}>
+          {children}
+        </motion.div>
+      </div>
+    </div>
   );
 }
 
@@ -197,8 +280,7 @@ export default function HomePage() {
 
             <div className="writing-index">
               <section id="projects" aria-labelledby="projects-heading">
-                <h2 id="projects-heading">Projects</h2>
-                <div className="project-grid">
+                <ProjectsScroll>
                   {projects.map((p) => {
                     const body = (
                       <>
@@ -241,7 +323,7 @@ export default function HomePage() {
                       </div>
                     );
                   })}
-                </div>
+                </ProjectsScroll>
               </section>
 
               <section id="hackathons" aria-labelledby="hackathons-heading">

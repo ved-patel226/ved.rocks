@@ -15,6 +15,10 @@ import rcssImage from "./assets/project-rcss.png"
 import payMeBackImage from "./assets/project-pay-me-back.png"
 import boosterImage from "./assets/project-booster.jpg"
 import trackmaniaImage from "./assets/project-trackmania.jpg"
+import orbitronImage from "./assets/project-orbitron.png"
+import collisionImage from "./assets/project-collisionsense.jpg"
+import liveifyImage from "./assets/project-liveify.jpg"
+import madmoneyImage from "./assets/project-madmoney.jpg"
 
 export const site = {
   handle: "@ved-patel226",
@@ -62,7 +66,7 @@ export const bio: { short: string[]; long: BioBlock[] } = {
     "I'm a student, software developer, an AI engineer, and a builder from Edison Academy Magnet School. I've built AI agents, full-stack applications, robots, and aerospace hardware, and I do computational research on the side.",
     "I've participated in hackathons all over the globe and have been fortunate enough to meet and work with some very talented people.",
     // "Building and learning is my way  of life, whether it's coding, designing a plane, creating AI bots, or orchestrating a whole class of students into building something in the span of a weekend.",
-    "When I'm not building, I'm flying as a student pilot, listening to music, or off to somewhere new for work."
+    "When I'm not building, I'm flying as a student pilot, listening to music, or [off to somewhere new for work](/travel)."
   ],
   long: [
     "Big Hero 6 has been one of my favorite films for as long as I can remember. Specifically, I loved the Nerd Lab, where a bunch of people with different interests could come together, experiment, and build things. ",
@@ -179,56 +183,84 @@ export type HackathonEntry = {
 export const projects: Project[] = [
   {
     name: "Journee",
-    blurb: "Browser agents that act like real customers, find friction on a site, and report what to fix.",
-    tag: "Live",
+    blurb: "AI customers that test your website and show you where they bail.",
+    tag: "Web",
     href: "https://runjournee.com",
     wordmark: "journee.",
   },
   {
-    name: "AssettoCorsaRL",
-    blurb: "A SAC reinforcement learning agent that learns to drive in Assetto Corsa.",
-    tag: "RL",
-    href: "https://github.com/ved-patel226/AssettoCorsaRL",
-    image: { src: assettoImage, alt: "The agent’s open-wheel car taking a corner in Assetto Corsa" },
+    name: "TrackMania AI",
+    blurb: "A QR-DQN agent that learns to drive Trackmania. It beat the 2019 and 2020 human world records.",
+    tag: "PyTorch",
+    href: "https://github.com/ved-patel226/tmnf-ai",
+    image: { src: trackmaniaImage, alt: "A kart at the start line of a TrackMania United track" },
+  },
+  {
+    name: "CollisionSense",
+    blurb: "Tracks every car in street video and scores how likely each is to hit you.",
+    tag: "Vision",
+    href: "https://github.com/ved-patel226/CollisionSense",
+    image: { src: collisionImage, alt: "A New York street with detected cars boxed and labelled with collision risk percentages" },
   },
   {
     name: "RCSS",
-    blurb: "A CSS preprocessor written in Rust, published as a crate with a VS Code extension.",
+    blurb: "CSS with Rust syntax. Nesting, variables and functions, compiled in about 500µs.",
     tag: "Rust",
     href: "https://github.com/ved-patel226/RCSS",
     image: { src: rcssImage, alt: "RCSS logo", fit: "contain" },
   },
   {
     name: "PAY-ME-BACK",
-    blurb: "Frontend hosted live on Vercel for Hack Club’s Expedition team.",
+    blurb: "Splits the dinner bill, then DMs your friends until they pay.",
     tag: "Web",
     href: "https://github.com/ved-patel226/PAY-ME-BACK",
     image: { src: payMeBackImage, alt: "PAY-ME-BACK logo, a ring of dollar bills", fit: "contain" },
   },
   {
     name: "Autonomous First Stage Booster Landing",
-    blurb: "A Python agent that flies a Falcon 9-style first stage down to a landing in Kerbal Space Program.",
+    blurb: "A Python autopilot that lands a Falcon 9 booster in Kerbal Space Program.",
     tag: "Python",
     href: "https://github.com/ved-patel226/KSP_SPACEX_LANDING",
     image: { src: boosterImage, alt: "A Falcon 9-style first stage booster against a black sky in Kerbal Space Program" },
   },
   {
-    name: "TrackMania AI",
-    blurb: "An AI trained in PyTorch to drive TrackMania.",
+    name: "AssettoCorsaRL",
+    blurb: "A reinforcement learning agent that learned to race, then moved into Assetto Corsa.",
     tag: "PyTorch",
-    href: "https://github.com/ved-patel226/tmnf-ai",
-    image: { src: trackmaniaImage, alt: "A kart at the start line of a TrackMania United track" },
+    href: "https://github.com/ved-patel226/AssettoCorsaRL",
+    image: { src: assettoImage, alt: "The agent’s open-wheel car taking a corner in Assetto Corsa" },
+  },
+  {
+    name: "Orbitron v2",
+    blurb: "A working restoration of The Orbitron, the atomic orbital gallery, rebuilt from the Internet Archive.",
+    tag: "Web",
+    href: "https://ved-patel226.github.io/orbitron-v2/",
+    image: { src: orbitronImage, alt: "A dot-density plot of a 6d orbital, white and red dots on black" },
+  },
+  {
+    name: "Liveify",
+    blurb: "A transformer that turns studio recordings into live-concert audio.",
+    tag: "Audio",
+    href: "https://github.com/ved-patel226/Liveify",
+    image: { src: liveifyImage, alt: "A mel spectrogram of music in purple and orange on black" },
+  },
+  {
+    name: "MadMoneyAI",
+    blurb: "Summarizes Jim Cramer's Mad Money into buy, hold and sell calls, using only local models.",
+    tag: "AI",
+    href: "https://github.com/ved-patel226/MadMoneyAI",
+    image: { src: madmoneyImage, alt: "A MadMoneyAI stock card showing AAPL with a Hold rating and a price chart" },
   },
   {
     name: "Y+One",
-    blurb: "A 5ft RC plane, designed in CAD.",
+    blurb: "A 60 inch RC airliner with slotted flaps, designed in Onshape and tested in Ansys.",
     tag: "Aerospace",
     href: "https://github.com/ved-patel226/YPlus-One",
     image: { src: rcPlaneImage, alt: "CAD model of the Y+One, a 5ft RC plane" },
   },
   {
     name: "Panamora-1",
-    blurb: "A DIY VR headset for about $300, with a custom PCB and 6DOF tracking.",
+    blurb: "A $300 VR headset with 6DOF tracking and a custom PCB.",
     tag: "Hardware",
     href: "https://github.com/ved-patel226/Panamora-1",
     image: { src: panamoraImage, alt: "Render of the Panamora-1 VR headset, a yellow front plate with a P1 mark" },

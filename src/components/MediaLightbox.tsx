@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react"
 import { createPortal } from "react-dom"
-import { ChevronLeft, ChevronRight, X } from "lucide-react"
+import { CaretLeft, CaretRight, X } from "@phosphor-icons/react"
 import "../travel.css"
 import type { BioImage } from "../content"
 
@@ -101,7 +101,7 @@ export default function MediaLightbox({
             onClick={onClose}
             aria-label="Close media viewer"
           >
-            <X aria-hidden="true" />
+            <X aria-hidden="true" weight="light" />
           </button>
           {items.length > 1 && (
             <>
@@ -111,7 +111,7 @@ export default function MediaLightbox({
                 onClick={() => step(-1)}
                 aria-label="Previous media"
               >
-                <ChevronLeft aria-hidden="true" />
+                <CaretLeft aria-hidden="true" weight="light" />
               </button>
               <button
                 type="button"
@@ -119,7 +119,7 @@ export default function MediaLightbox({
                 onClick={() => step(1)}
                 aria-label="Next media"
               >
-                <ChevronRight aria-hidden="true" />
+                <CaretRight aria-hidden="true" weight="light" />
               </button>
             </>
           )}

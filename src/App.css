@@ -418,11 +418,47 @@ html {
    Home: projects, achievements, hackathons
    -------------------------------------------------------------------------- */
 
+/* Projects: a row of cards that slides sideways as the page scrolls. */
+.projects-scroll {
+  position: relative;
+  margin-inline: calc(50% - 50vw);
+}
+
+.projects-sticky {
+  --edge: max(1.25rem, calc((100vw - 600px) / 2));
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.projects-sticky h2 {
+  padding-inline: var(--edge);
+}
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2rem;
-  row-gap: 1.6rem;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, auto);
+  grid-auto-columns: 15rem;
+  gap: 1.75rem 1.5rem;
+  width: max-content;
+  padding-inline: var(--edge);
+  will-change: transform;
+}
+
+/* Reduced motion: no pinning, just a row you scroll yourself. */
+.project-grid.is-static {
+  width: auto;
+  overflow-x: auto;
+  padding-inline: 0;
+  padding-bottom: 0.9rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--divider) transparent;
 }
 
 .content-frame .project {
@@ -573,8 +609,13 @@ html {
 }
 
 @media (max-width: 639px) {
-  .project-grid {
-    grid-template-columns: minmax(0, 1fr);
+  .project-grid.is-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    width: auto;
+    padding-inline: 0;
+    will-change: auto;
   }
 
   .fact,
