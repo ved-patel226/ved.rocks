@@ -285,6 +285,9 @@ export const hackathons: HackathonEntry[] = [
   { year: 2025, name: "HackEHS", result: "2nd", when: "Feb" },
   { year: 2024, name: "HackJPS", result: "Best Industry Hack" },
   { year: 2024, name: "HackEHS", result: "3rd" },
+  { year: 2024, name: "Soario AI Apps for Impact", when: "Sep, Online" },
+  { year: 2024, name: "DevClash" },
+  { year: 2024, name: "WorthyHacks", when: "Online" },
 ]
 
 // ---------------------------------------------------------------------------
