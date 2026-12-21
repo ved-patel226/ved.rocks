@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import BioVideo from "../components/BioVideo";
 import MediaLightbox from "../components/MediaLightbox";
 import {
-  achievements,
   bio,
   hackathons,
   projects,
