@@ -1,0 +1,85 @@
+@font-face {
+  font-family: "Iowan Old Style Local";
+  src: url("/fonts/iowanoldstyle_bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --font-reading: "Iowan Old Style", "Iowan Old Style Local", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --bg: #fff;
+  --text-copy: #282828;
+  --text-heading: #282828;
+  --text-secondary: #504945;
+  --text-nav: #676767;
+  --text-nav-hover: #504945;
+  --surface-subtle: #f3f3f2;
+  --code-background: #f3f3f2;
+  --code-inline: #ad2111;
+  --divider: #e2e2df;
+  --line-subtle: var(--text-copy);
+
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark palette follows the visitor's OS / browser setting. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a19;
+    --text-copy: #e8e5df;
+    --text-heading: #f4f1eb;
+    --text-secondary: #cbc6be;
+    --text-nav: #aaa59e;
+    --text-nav-hover: #f4f1eb;
+    --surface-subtle: #242321;
+    --code-background: #242321;
+    --code-inline: #e06c5f;
+    --divider: #3b3936;
+    --line-subtle: var(--text-copy);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-copy);
+  font-family: var(--font-reading);
+  font-size: 17px;
+  line-height: 1.6;
+  letter-spacing: normal;
+  overflow-x: clip;
+}
+
+h1,
+h2 {
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--text-copy) 16%, transparent);
+}

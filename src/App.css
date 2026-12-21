@@ -1,0 +1,608 @@
+/* --------------------------------------------------------------------------
+   Page shell + the home page layout
+   -------------------------------------------------------------------------- */
+
+.site-shell {
+  --page-pad: clamp(1.25rem, 3.4vw, 3.25rem);
+  min-height: 100vh;
+  padding: var(--page-pad);
+  container-type: inline-size;
+}
+
+.content-frame {
+  --content-width: 600px;
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  position: relative;
+  overflow-wrap: break-word;
+}
+
+.home-layout,
+.home-copy {
+  min-width: 0;
+}
+
+.home-copy {
+  width: min(100%, var(--content-width));
+}
+
+/* --------------------------------------------------------------------------
+   Nav — one quiet menu icon in the corner; the links appear only when asked for
+   -------------------------------------------------------------------------- */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 4rem;
+}
+
+.site-nav {
+  /* Locked to the title row: it sits at the right edge of the text column,
+     level with @ved-patel226, and scrolls away with the page. */
+  position: absolute;
+  top: calc(clamp(1.25rem, 3.4vw, 3.25rem) + 0.55rem);
+  right: max(clamp(1.25rem, 3.4vw, 3.25rem), calc((100% - 600px) / 2));
+  z-index: 10;
+  font-family: var(--font-reading);
+  font-size: 16px;
+  text-align: right;
+}
+
+/* The travel grid is full-bleed, so there the icon stays pinned in the corner. */
+.site-nav[data-wide="true"] {
+  position: fixed;
+  top: clamp(1rem, 2.2vw, 1.75rem);
+  right: clamp(1.25rem, 3.4vw, 3.25rem);
+}
+
+.site-nav-toggle {
+  display: block;
+  margin-right: -0.3rem;
+  padding: 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--text-nav);
+  line-height: 0;
+  cursor: pointer;
+  transition: color 0.16s;
+}
+
+.site-nav-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.6;
+}
+
+.site-nav-toggle:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 2px;
+}
+
+.site-nav-toggle:hover,
+.site-nav[data-open="true"] .site-nav-toggle {
+  color: var(--text-copy);
+}
+
+.site-nav-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.4rem 0 0;
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s;
+}
+
+.site-nav[data-open="true"] .site-nav-menu {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.site-nav-menu a {
+  color: var(--text-nav);
+  text-decoration: none;
+  transition: color 0.16s;
+}
+
+.site-nav-menu a:hover,
+.site-nav-menu a[aria-current="page"] {
+  color: var(--text-copy);
+}
+
+/* With room to spare, the links open to the left of the icon on a single line. */
+@media (min-width: 640px) {
+  .site-nav-menu {
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 0 0.9rem 0 0;
+    white-space: nowrap;
+    transform: translateX(4px);
+  }
+
+  .site-nav[data-open="true"] .site-nav-menu {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .site-nav-menu {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Title + bio
+   -------------------------------------------------------------------------- */
+
+.site-title {
+  margin: 0 0 0.95em;
+  color: var(--text-heading);
+  font-family: var(--font-reading);
+  font-size: clamp(2.2rem, 3.5vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.content-frame a.site-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.content-frame a.site-title-link:hover {
+  color: inherit;
+  opacity: 0.72;
+}
+
+.site-title-at {
+  position: relative;
+  top: 0.015em;
+  display: inline-block;
+  margin-right: 0.015em;
+  font-size: 1.1em;
+  line-height: 0;
+}
+
+.content-paragraph {
+  margin: 0 0 1.45rem;
+  text-wrap: pretty;
+}
+
+.bio-section {
+  margin-bottom: 3.25rem;
+}
+
+.bio-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+  padding-bottom: 0.55rem;
+  /* Quiet gray track; the selected tab draws its own dark segment on top. */
+  border-bottom: 1px solid color-mix(in srgb, var(--text-nav) 38%, transparent);
+  color: var(--text-nav);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+.bio-toggle-options {
+  display: flex;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+.bio-toggle button {
+  position: relative;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.16s;
+}
+
+.bio-toggle button:hover,
+.bio-toggle button[aria-pressed="true"] {
+  color: var(--text-copy);
+}
+
+.bio-toggle button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.62rem;
+  left: 0;
+  height: 1px;
+  background: var(--text-copy);
+}
+
+/* --------------------------------------------------------------------------
+   Links
+   -------------------------------------------------------------------------- */
+
+.bio-video {
+  width: min(100%, 26rem);
+  margin: 0 0 1.45rem;
+}
+
+.bio-video summary {
+  cursor: pointer;
+  color: var(--text-nav);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  transition: color 0.16s;
+}
+
+.bio-video summary:hover {
+  color: var(--text-copy);
+}
+
+.bio-video[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.bio-video-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.bio-video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.bio-image {
+  width: 100%;
+  margin: 0 0 1.45rem;
+}
+
+.bio-image-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  width: 100%;
+  margin-bottom: 1.45rem;
+}
+
+.bio-image-row .bio-image {
+  width: auto;
+  margin: 0;
+}
+
+.bio-image img,
+.bio-image video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bio-media-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: zoom-in;
+}
+
+.bio-media-button:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 4px;
+}
+
+.bio-image figcaption {
+  margin-top: 0.5rem;
+  color: var(--text-nav);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.content-frame a {
+  color: var(--text-nav);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--text-nav) 30%, transparent);
+  text-decoration-skip-ink: auto;
+  text-underline-offset: 0.18em;
+  transition:
+    color 0.3s ease-in-out,
+    text-decoration-color 0.3s ease-in-out;
+}
+
+.content-frame a:hover {
+  color: var(--text-secondary);
+  text-decoration-color: color-mix(in srgb, var(--text-secondary) 30%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Notes + Blogs index
+   -------------------------------------------------------------------------- */
+
+.writing-index > section + section {
+  margin-top: 3.5rem;
+}
+
+.writing-index h2 {
+  margin: 0 0 1.2rem;
+  color: var(--text-heading);
+  font-family: var(--font-reading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.blogs-list {
+  margin-top: 0.85em;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.content-frame .blog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.72em 0;
+  border-bottom: 1px solid var(--line-subtle);
+  color: var(--text-copy);
+  text-decoration: none;
+}
+
+.content-frame .blog-row:hover {
+  color: var(--text-copy);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .content-frame .blog-row {
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  .blogs-list:hover .blog-row {
+    opacity: 0.8;
+  }
+
+  .blogs-list:hover .blog-row:hover {
+    opacity: 1;
+  }
+}
+
+.blog-row .blog-tag {
+  color: var(--text-nav);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-heading);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Home: projects, achievements, hackathons
+   -------------------------------------------------------------------------- */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+  row-gap: 1.6rem;
+}
+
+.content-frame .project {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  color: var(--text-copy);
+  text-decoration: none;
+}
+
+.project-media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 0.35rem;
+  overflow: hidden;
+  background: #f3f3f2;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-media.is-logo img {
+  padding: 1.6rem;
+  object-fit: contain;
+}
+
+/* Journee's own palette and type, taken from runjournee.com. */
+.project-media.is-wordmark {
+  display: grid;
+  place-items: center;
+  background: #fbfaf8;
+  color: #1c1a1a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5.5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.project-media.is-wordmark i {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.06em;
+  border-radius: 50%;
+  background: #c44bf0;
+  font-size: 0;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-name {
+  color: var(--text-heading);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.project-blurb {
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .content-frame a.project .project-name {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 0.3s ease-in-out;
+  }
+
+  .content-frame a.project:hover .project-name {
+    text-decoration-color: currentColor;
+  }
+}
+
+.facts {
+  margin: 0;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.3em 0;
+}
+
+.fact dt {
+  color: var(--text-nav);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.year-group {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line-subtle);
+}
+
+.year-group:last-child {
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.year {
+  margin: 0;
+  color: var(--text-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.6;
+}
+
+.year-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0.1em 0;
+}
+
+.hack-result {
+  margin-left: 0.6em;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+@media (max-width: 639px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fact,
+  .year-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+  .site-shell {
+    padding: 2.5rem 1.25rem 1.25rem;
+  }
+
+  .site-title {
+    margin-bottom: 0.9em;
+  }
+
+  .content-frame .blog-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .blog-row .blog-tag {
+    font-size: 13px;
+  }
+}
