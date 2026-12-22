@@ -427,13 +427,12 @@ export const hackathons: HackathonEntry[] = [
   { year: 2026, name: "Macondo", result: "2nd overall", when: "Aug, Bogotá" },
   { year: 2026, name: "HCTG", when: "May, New York" },
   { year: 2026, name: "MakeNJIT", result: "Top 9", when: "Apr, Newark" },
-  { year: 2025, name: "HackJPS", result: "Best Use of AI/ML" },
+  { year: 2025, name: "HackJPS", result: "Best Use of AI/ML", when: "Jun" },
   { year: 2025, name: "HackEHS", result: "2nd", when: "Feb" },
-  { year: 2024, name: "HackJPS", result: "Best Industry Hack" },
-  { year: 2024, name: "HackEHS", result: "3rd" },
-  { year: 2024, name: "Soario AI Apps for Impact" },
-  { year: 2024, name: "DevClash" },
-  { year: 2024, name: "WorthyHacks" },
+  { year: 2024, name: "WorthyHacks", when: "Sep" },
+  { year: 2024, name: "Soario AI Apps for Impact", when: "Sep" },
+  { year: 2024, name: "HackJPS", result: "Best Industry Hack", when: "Jun" },
+  { year: 2024, name: "HackEHS", result: "3rd", when: "Feb" },
 ]
 
 // ---------------------------------------------------------------------------
