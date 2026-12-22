@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 
 const links = [
-  { label: "About", href: "/", match: (p: string) => p === "/" },
+  { label: "About", href: "/", match: (p: string) => p === "/" || p.startsWith("/projects/") },
   { label: "Travel", href: "/travel", match: (p: string) => p === "/travel" },
+  { label: "CV", href: "/ved-patel-resume.pdf", match: () => false, external: true },
+  { label: "Contact", href: "mailto:talk2ved11@gmail.com", match: () => false },
 ]
 
 export default function Bar({ path }: { path: string }) {
@@ -50,6 +52,9 @@ export default function Bar({ path }: { path: string }) {
             <a
               href={link.href}
               aria-current={link.match(path) ? "page" : undefined}
+              {...("external" in link && link.external
+                ? { target: "_blank", rel: "noopener" }
+                : {})}
               tabIndex={open ? 0 : -1}
               onClick={() => setOpen(false)}
             >

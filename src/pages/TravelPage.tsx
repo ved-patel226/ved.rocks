@@ -1,4 +1,5 @@
 import {
+  type CSSProperties,
   useCallback,
   useEffect,
   useRef,
@@ -137,6 +138,11 @@ export default function TravelPage() {
                       sizes="(max-width: 639px) 45vw, (max-width: 999px) 30vw, 24vw"
                       width={cell.photo.width}
                       height={cell.photo.height}
+                      style={
+                        {
+                          "--ar": cell.photo.width / cell.photo.height,
+                        } as CSSProperties
+                      }
                       alt=""
                       loading={cell.index < 4 ? "eager" : "lazy"}
                       decoding="async"
@@ -146,6 +152,8 @@ export default function TravelPage() {
               </div>
           ))}
         </div>
+
+        <p className="travel-soon">More coming soon!</p>
       </main>
 
       <AnimatePresence>

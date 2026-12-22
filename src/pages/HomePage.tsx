@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import BioVideo from "../components/BioVideo";
 import MediaLightbox from "../components/MediaLightbox";
+import ProjectDialog from "../components/ProjectDialog";
 import {
   bio,
   hackathons,
@@ -12,6 +13,23 @@ import {
 } from "../content";
 
 type BioLength = "default" | "long";
+
+const projectSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/\+/g, "-plus-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const PROJECT_PREFIX = "/projects/";
+
+function projectIndexFromPath(): number | null {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (!path.startsWith(PROJECT_PREFIX)) return null;
+  const slug = path.slice(PROJECT_PREFIX.length);
+  const i = projects.findIndex((p) => projectSlug(p.name) === slug);
+  return i === -1 ? null : i;
+}
 
 // Turns [label](https://...) inside a paragraph into a real link.
 const LINK_PATTERN = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)]+)\)/g;
@@ -155,6 +173,23 @@ function ProjectsScroll({ children }: { children: ReactNode }) {
 export default function HomePage() {
   const [bioLength, setBioLength] = useState<BioLength>("default");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [openProject, setOpenProject] = useState<number | null>(projectIndexFromPath);
+
+  // Each project lives at /projects/<slug>; closing returns to "/".
+  const showProject = (i: number | null) => {
+    const target = i === null ? "/" : PROJECT_PREFIX + projectSlug(projects[i].name);
+    if (window.location.pathname !== target) {
+      if (i !== null && openProject !== null) window.history.replaceState(null, "", target);
+      else window.history.pushState(null, "", target);
+    }
+    setOpenProject(i);
+  };
+
+  useEffect(() => {
+    const onPop = () => setOpenProject(projectIndexFromPath());
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   useEffect(() => {
     document.title = "Ved Patel";
@@ -280,7 +315,7 @@ export default function HomePage() {
             <div className="writing-index">
               <section id="projects" aria-labelledby="projects-heading">
                 <ProjectsScroll>
-                  {projects.map((p) => {
+                  {projects.map((p, pi) => {
                     const body = (
                       <>
                         {p.image && (
@@ -312,14 +347,16 @@ export default function HomePage() {
                         <span className="project-blurb">{p.blurb}</span>
                       </>
                     );
-                    return p.href ? (
-                      <a className="project" href={p.href} key={p.name}>
+                    return (
+                      <button
+                        type="button"
+                        className="project"
+                        key={p.name}
+                        onClick={() => showProject(pi)}
+                        aria-haspopup="dialog"
+                      >
                         {body}
-                      </a>
-                    ) : (
-                      <div className="project" key={p.name}>
-                        {body}
-                      </div>
+                      </button>
                     );
                   })}
                 </ProjectsScroll>
@@ -366,6 +403,12 @@ export default function HomePage() {
           </div>
         </div>
       </article>
+      <ProjectDialog
+        items={projects}
+        index={openProject}
+        onClose={() => showProject(null)}
+        onIndexChange={showProject}
+      />
       <MediaLightbox
         items={media}
         index={lightboxIndex}
